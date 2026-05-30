@@ -17,6 +17,11 @@ class ProductFactoryTest {
         // TODO: Create a book with valid parameters
         // Assert that product is created successfully
         // Verify all properties are set correctly
+        Product book = ProductFactory.createProduct("B001", "Java Book", "BOOK", 15.99, 5);
+        assertNotNull(book);
+        assertEquals("B001", book.getId());
+        assertEquals("BOOK", book.getType());
+        assertEquals(15.99, book.getPrice());
     }
 
     /**
@@ -27,6 +32,11 @@ class ProductFactoryTest {
         // TODO: Create electronics with valid parameters
         // Assert that product is created successfully
         // Verify all properties are set correctly
+        Product watch=ProductFactory.createProduct("E005","Watch","ELECTRONICS",30.50, 3);
+        assertNotNull(watch);
+        assertEquals("E005", watch.getId());
+        assertEquals("ELECTRONICS", watch.getType());
+        assertEquals(30.50, watch.getPrice());
     }
 
     /**
@@ -37,6 +47,9 @@ class ProductFactoryTest {
         // TODO: Try creating book with price below $5
         // Assert that IllegalArgumentException is thrown
         // Verify error message is appropriate
+        assertThrows(IllegalArgumentException.class, () -> {
+            ProductFactory.createProduct("B001", "Cheap Book", "BOOK", 3.99, 5);
+        });
     }
 
     /**
@@ -47,6 +60,9 @@ class ProductFactoryTest {
         // TODO: Try creating electronics with price below $10
         // Assert that IllegalArgumentException is thrown
         // Verify error message is appropriate
+        assertThrows(IllegalArgumentException.class, () -> {
+            ProductFactory.createProduct("E001", "Cheap Electronics", "ELECTRONICS", 8.99, 5);
+        });
     }
 
     /**
@@ -56,6 +72,15 @@ class ProductFactoryTest {
     void testInvalidProductType() {
         // TODO: Try creating product with invalid type
         // Assert that IllegalArgumentException is thrown
+        assertThrows(IllegalArgumentException.class, () -> {
+            ProductFactory.createProduct(
+                    "P001",
+                    "Test Product",
+                    "FOOD",
+                    20.0,
+                    5
+            );
+        });
     }
 
     /**
@@ -66,6 +91,25 @@ class ProductFactoryTest {
         // TODO: Test book at exactly $5.00
         // TODO: Test electronics at exactly $10.00
         // Both should succeed
+        assertDoesNotThrow(() -> {
+            ProductFactory.createProduct(
+                    "B001",
+                    "Cheap Book",
+                    "BOOK",
+                    5.0,
+                    5
+            );
+        });
+        assertDoesNotThrow(() -> {
+            ProductFactory.createProduct(
+                    "E001",
+                    "Cheap Electronics",
+                    "ELECTRONICS",
+                    10.0,
+                    5
+            );
+        });
+
     }
 
     // TODO: Add more tests as needed
