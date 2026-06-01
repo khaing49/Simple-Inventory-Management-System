@@ -165,6 +165,10 @@ public class InventoryManager {
 
     }
 
+    public Product getProduct(String id) {
+        return products.get(id);
+    }
+
     // TODO: Optional helper methods
     // private boolean productExists(String id) { }
     // private void displaySalesSummary(Product product, int quantity, double originalPrice, double finalPrice, String discountInfo) { }
